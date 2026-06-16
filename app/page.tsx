@@ -10,6 +10,7 @@ import SetHotspot from '@/components/SetHotspot';
 import { Inter } from 'next/font/google'
 import { useEffect, useState } from 'react';
 import AddGASeats from '@/components/AddGASeats';
+import { DEFAULT_VIEWBOX } from '@/lib/svgMetadata';
 
 export default function Home() {
   const [step, setStep] = useState(0);
@@ -17,6 +18,10 @@ export default function Home() {
   const [imagesTaken, setImagesTaken] = useState(false);
   const [hotspotSet, setHotspotSet] = useState(false);
   const [background, setBackground] = useState<any>(null);
+  const [mapDisplay, setMapDisplay] = useState<MapDisplay>({
+    viewBox: DEFAULT_VIEWBOX,
+    svgBackground: null,
+  });
   const [images, setImages] = useState<{ id: string, url: any }[]>([]);
   const [fileName, setFileName] = useState<string>("");
   const [elementSSMapping, setElementSSMapping] = useState<any[]>([]);
@@ -94,11 +99,51 @@ export default function Home() {
       </div>
 
       <div className='py-36 px-4 min-h-screen w-full flex justify-center items-center'>
-        {step === 0 && <Parser setUploaded={setUploaded} setResult={setResult} setFileName={setFileName} setBackground={setBackground} />}
-        {step === 1 && <InspectFrontendMap result={result} background={background} />}
-        {step === 2 && <InspectAdminMap result={result} background={background} />}
-        {step === 3 && <SetHotspot result={result} setResult={setResult} setHotspotSet={setHotspotSet} background={background} />}
-        {step === 4 && <Screenshot setElementSSMapping={setElementSSMapping} result={result} images={images} setImages={setImages} setResult={setResult} setImagesTaken={setImagesTaken} background={background} />}
+        {step === 0 && (
+          <Parser
+            setUploaded={setUploaded}
+            setResult={setResult}
+            setFileName={setFileName}
+            setBackground={setBackground}
+            setMapDisplay={setMapDisplay}
+          />
+        )}
+        {step === 1 && (
+          <InspectFrontendMap
+            result={result}
+            background={background}
+            mapDisplay={mapDisplay}
+          />
+        )}
+        {step === 2 && (
+          <InspectAdminMap
+            result={result}
+            setResult={setResult}
+            background={background}
+            mapDisplay={mapDisplay}
+          />
+        )}
+        {step === 3 && (
+          <SetHotspot
+            result={result}
+            setResult={setResult}
+            setHotspotSet={setHotspotSet}
+            background={background}
+            mapDisplay={mapDisplay}
+          />
+        )}
+        {step === 4 && (
+          <Screenshot
+            setElementSSMapping={setElementSSMapping}
+            result={result}
+            images={images}
+            setImages={setImages}
+            setResult={setResult}
+            setImagesTaken={setImagesTaken}
+            background={background}
+            mapDisplay={mapDisplay}
+          />
+        )}
         {step === 5 && <AddGASeats result={result} setResult={setResult} />}
         {step === 6 && <Download setResult={setResult} elementSSMapping={elementSSMapping} result={result} images={images} filename={fileName} />}
       </div>
@@ -110,6 +155,11 @@ export default function Home() {
   );
 }
 
+
+export interface MapDisplay {
+  viewBox: string;
+  svgBackground: string | null;
+}
 
 export interface Data {
   sections: { [key: string]: SectionData },

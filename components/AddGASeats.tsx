@@ -130,7 +130,7 @@ export default function AddGASeats({
 
   // Get zoomable sections
   const zoomableSections = Object.entries(result?.sections || {}).filter(
-    ([, section]) => !section.zoomable
+    ([, section]) => !section.zoomable && !(section.spots?.length)
   );
 
   return (

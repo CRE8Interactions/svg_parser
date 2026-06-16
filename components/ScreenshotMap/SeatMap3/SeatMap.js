@@ -1,15 +1,19 @@
 'use client'
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import { useActions } from "../ActionsProvider3/ActionsProvider";
+import MapBackground from "@/components/MapBackground";
 import { Sections } from "./Sections";
 import { Rows } from "./Rows";
 
 export default function SeatMap({
     data,
     selectedIds,
-    background
+    background,
+    mapDisplay,
 }) {
     const { svgRef } = useActions();
+    const viewBox = mapDisplay?.viewBox ?? "0 0 3000 2250";
+    const svgBackground = mapDisplay?.svgBackground ?? null;
 
     return (
         <TransformWrapper
@@ -25,10 +29,13 @@ export default function SeatMap({
                     id='primary-svg'
                     data-component='svg'
                     aria-hidden='true'
-                    viewBox={`0 0 3000 2250`} // Change to dynamic viewBox
-                    style={{ backgroundImage: `url(${background})` }} // Change to dynamic svg
+                    viewBox={viewBox}
+                    style={background ? { backgroundImage: `url(${background})` } : undefined}
                     className="map_svg"
                 >
+                    {!background && svgBackground && (
+                        <MapBackground svgBackground={svgBackground} />
+                    )}
                     <Sections
                         data={data}
                         svgRef={svgRef}

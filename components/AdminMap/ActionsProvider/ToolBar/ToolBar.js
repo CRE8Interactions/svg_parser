@@ -26,6 +26,13 @@ export default function ToolBar({ activeMapAction, toolbarSelect }) {
                         fill={activeMapAction === 1 ? '#3E8BF7' : '#141416'} />
                 </svg>
             </button>
+            <button className={`p-3`} onClick={() => toolbarSelect(5)} title="Move seats">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L12 6M12 18L12 22M2 12L6 12M18 12L22 12" stroke={activeMapAction === 5 ? '#3E8BF7' : '#141416'} strokeWidth="2" strokeLinecap="round" />
+                    <path d="M12 8L15 11L12 14L9 11L12 8Z" fill={activeMapAction === 5 ? '#3E8BF7' : '#141416'} />
+                    <path d="M8 12L11 9L14 12L11 15L8 12Z" fill={activeMapAction === 5 ? '#3E8BF7' : '#141416'} />
+                </svg>
+            </button>
         </div>
     )
 }

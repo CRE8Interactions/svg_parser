@@ -1,11 +1,15 @@
 import { useRef } from "react";
+import { startSectionDrag } from "../seatDrag";
 
 export default function Sections({ 
     data, 
     setData,
     shouldSelectSeat,
     activeMapAction, 
-    activeTab, 
+    activeTab,
+    svgRef,
+    moveSectionId,
+    onDragEnd,
 }) {
 
     const getSectionFill = (section) => {
@@ -113,9 +117,27 @@ export default function Sections({
         sections[section.sectionId].selected = !sections[section.sectionId].selected;
     };
 
+    const handleSectionDragStart = (event, sectionId) => {
+        if (activeMapAction !== 5 || moveSectionId !== sectionId) return;
+
+        startSectionDrag({
+            event,
+            svgRef,
+            setData,
+            sectionId,
+            data,
+            onDragEnd,
+        });
+    };
+
+    const isSectionMoveTarget = (sectionId) =>
+        activeMapAction === 5 && moveSectionId === sectionId;
+
     return (
         <g className='polygons'>
             {data?.sections && Object.values(data.sections).map((section) => {
+                const isMoveTarget = isSectionMoveTarget(section.sectionId);
+
                 return section?.zoomable ? (
                     <g key={section.sectionId}>
                         {/* Section, just used for the click to select all seats of a section */}
@@ -123,11 +145,14 @@ export default function Sections({
                             d={section.path}
                             id={section.sectionId}
                             onClick={() => handleSectionSelect(section)}
+                            onMouseDown={(event) => handleSectionDragStart(event, section.sectionId)}
                             onMouseOver={() => handleSectionAction(section.sectionId, 'brightness(0.8)')}
                             onMouseOut={() => handleSectionAction(section.sectionId, undefined)}
                             style={{
-                                opacity: 0,
+                                opacity: isMoveTarget ? 0.25 : 0,
                                 pointerEvents: activeMapAction === 1 ? "all" : "none",
+                                stroke: isMoveTarget ? "#3E8BF7" : undefined,
+                                strokeWidth: isMoveTarget ? 2 : undefined,
                             }}
                             className={`path`}
                         ></path>
@@ -139,8 +164,10 @@ export default function Sections({
                         getSectionFill={getSectionFill}
                         handleSectionAction={handleSectionAction}
                         handleSectionSelect={handleSectionSelect}
+                        handleSectionDragStart={handleSectionDragStart}
                         activeMapAction={activeMapAction}
                         activeTab={activeTab}
+                        isMoveTarget={isMoveTarget}
                     />
                 );
             })}
@@ -152,8 +179,10 @@ function GASection({
     getSectionFill, 
     section, 
     handleSectionAction, 
-    handleSectionSelect, 
-    activeMapAction, 
+    handleSectionSelect,
+    handleSectionDragStart,
+    activeMapAction,
+    isMoveTarget,
 }) {
 
     const visualRef = useRef();
@@ -166,10 +195,15 @@ function GASection({
                 d={section.path}
                 className={`path`}
                 onClick={() => handleSectionSelect(section)}
+                onMouseDown={(event) => handleSectionDragStart(event, section.sectionId)}
                 onMouseOver={() => handleSectionAction(section.sectionId, 'brightness(0.8)')}
                 onMouseOut={() => handleSectionAction(section.sectionId, undefined)}
                 style={{
-                    pointerEvents: activeMapAction === 4 ? "none" : "all",
+                    pointerEvents:
+                        activeMapAction === 4 ? "none" : isMoveTarget ? "all" : activeMapAction === 5 ? "none" : "all",
+                    cursor: isMoveTarget ? "move" : undefined,
+                    stroke: isMoveTarget ? "#3E8BF7" : undefined,
+                    strokeWidth: isMoveTarget ? 2 : undefined,
                 }}
                 filter={section?.filter}
                 id={section.sectionId}

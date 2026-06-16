@@ -1,12 +1,17 @@
 import { Seat } from "./Seat";
+import { useActions } from "../../ActionsProvider/ActionsProvider";
 
 export default function Seats({ 
     data, 
     setData,
     activeTab,
     shouldSelectSeat,
-    activeMapAction,  
+    activeMapAction,
+    moveAllSeats,
+    moveSectionId,
+    onDragEnd,
 }) {
+    const { svgRef } = useActions();
 
     const handleRowAction = (rowId, filter) => {
         if (activeMapAction !== 2) return;
@@ -100,6 +105,14 @@ export default function Seats({
                                 selectSeat={selectSeat}
                                 fill={getFillType(seat)}
                                 activeMapAction={activeMapAction}
+                                svgRef={svgRef}
+                                setData={setData}
+                                rowSeatIds={row.seats}
+                                allSeats={data.seats}
+                                moveAllSeats={moveAllSeats}
+                                moveSectionId={moveSectionId}
+                                data={data}
+                                onDragEnd={onDragEnd}
                             />
                         )
                     })}

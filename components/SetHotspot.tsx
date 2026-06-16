@@ -1,13 +1,13 @@
 'use client'
-import { Data } from "@/app/page";
+import { Data, MapDisplay } from "@/app/page";
 import { Dispatch, SetStateAction, useState } from "react";
 import { ActionsProvider } from "./HotspotMap/ActionsProvider/ActionsProvider";
 import SeatMap from "./HotspotMap/SeatMap/SeatMap";
 
 
 export default function SetHotspot(
-    { result, setResult, setHotspotSet, background }: 
-    { result: Data, setResult: Dispatch<SetStateAction<Data>>, setHotspotSet: Dispatch<SetStateAction<boolean>>, background: any }) {
+    { result, setResult, setHotspotSet, background, mapDisplay }: 
+    { result: Data, setResult: Dispatch<SetStateAction<Data>>, setHotspotSet: Dispatch<SetStateAction<boolean>>, background: any, mapDisplay: MapDisplay }) {
     const activeTab = "scaling" // inventory
     const [floorsize, setFloorsize] = useState<number | null>(null);
 
@@ -35,6 +35,7 @@ export default function SetHotspot(
                             activeTab={activeTab}
                             floorsize={floorsize}
                             background={background}
+                            mapDisplay={mapDisplay}
                         />
                     </ActionsProvider>
                 </div>

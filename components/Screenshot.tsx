@@ -1,6 +1,6 @@
 "use client";
 import { v4 as uuidv4 } from "uuid";
-import { Data } from "@/app/page";
+import { Data, MapDisplay } from "@/app/page";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { ActionsProvider } from "./ScreenshotMap/ActionsProvider3/ActionsProvider";
 import SeatMap from "./ScreenshotMap/SeatMap3/SeatMap";
@@ -14,6 +14,7 @@ export default function Screenshot({
   setImagesTaken,
   setElementSSMapping,
   background,
+  mapDisplay,
 }: {
   result: Data;
   setResult: Dispatch<SetStateAction<Data>>;
@@ -22,6 +23,7 @@ export default function Screenshot({
   setImagesTaken: Dispatch<SetStateAction<boolean>>;
   setElementSSMapping: Dispatch<SetStateAction<any[]>>;
   background: any;
+  mapDisplay: MapDisplay;
 }) {
   const [selectedIds, setSelectedIds] = useState({ section: "", row: "" });
 
@@ -108,7 +110,7 @@ export default function Screenshot({
   return (
     <div className='max-w-5xl flex flex-col gap-8 justify-center items-center'>
       <ActionsProvider>
-        <SeatMap data={result} selectedIds={selectedIds} background={background} />
+        <SeatMap data={result} selectedIds={selectedIds} background={background} mapDisplay={mapDisplay} />
       </ActionsProvider>
       <div className='flex flex-row flex-wrap gap-4 justify-center'>
         {images &&
